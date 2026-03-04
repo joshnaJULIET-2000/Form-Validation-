@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Cosmetics Registration Form</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: #ffe6f0;
+        }
+
+        form {
+            width: 300px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+        }
+
+        button {
+            padding: 8px 15px;
+            background-color: hotpink;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #strength {
+            font-weight: bold;
+        }
+    </style>
+
+    <script>
+        function validateForm() {
+
+            let email = document.getElementById("email").value.trim();
+            let password = document.getElementById("password").value.trim();
+            let phone = document.getElementById("phone").value.trim();
+
+            // ✅ Email Pattern
+            let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            // ✅ Phone Pattern
+            // ✔ 10 digits only
+            // ✔ XXX-XXX-XXXX
+            // ✔ XXX.XXX.XXXX
+            // ✔ XXX XXX XXXX
+            let phonePattern = /^(\d{10}|\d{3}[-.\s]\d{3}[-.\s]\d{4})$/;
+
+            // ✅ Password Pattern
+            // Minimum 8 characters
+            // At least 1 uppercase
+            // At least 1 lowercase
+            // At least 1 number
+            let passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+
+
+            // 🔹 Email Validation
+            if (!emailPattern.test(email)) {
+                alert("Enter valid email (example: name@gmail.com)");
+                return false;
+            }
+
+            // 🔹 Password Validation
+            if (!passwordPattern.test(password)) {
+                alert("Password must be minimum 8 characters, include 1 uppercase, 1 lowercase and 1 number.");
+                return false;
+            }
+
+            // 🔹 Phone Validation
+            if (!phonePattern.test(phone)) {
+                alert("Phone must be 10 digits or in format XXX-XXX-XXXX");
+                return false;
+            }
+
+            alert("Registration Successful!");
+            return true;
+        }
+
+        // ✅ Password Strength Indicator
+        function checkStrength() {
+
+            let password = document.getElementById("password").value;
+            let strength = document.getElementById("strength");
+
+            let strong = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+            let medium = /^(?=.*[a-zA-Z])(?=.*\d).{6,}$/;
+
+            if (password.length === 0) {
+                strength.innerHTML = "";
+            }
+            else if (strong.test(password)) {
+                strength.innerHTML = "Strong Password";
+                strength.style.color = "green";
+            }
+            else if (medium.test(password)) {
+                strength.innerHTML = "Medium Password";
+                strength.style.color = "orange";
+            }
+            else {
+                strength.innerHTML = "Poor Password";
+                strength.style.color = "red";
+            }
+        }
+
+        // ✅ Allow Numbers Only While Typing Phone
+        function onlyNumbers(event) {
+            let char = event.key;
+            if (!/[0-9\-\.\s]/.test(char)) {
+                event.preventDefault();
+            }
+        }
+
+    </script>
+</head>
+
+<body>
+
+    <h1>Glow Cosmetics 💄 Registration</h1>
+
+    <form onsubmit="return validateForm()">
+
+        <label>Email:</label>
+        <input type="email" id="email" placeholder="Enter Email"><br>
+
+        <label>Password:</label>
+        <input type="password" id="password" placeholder="Enter Password"
+            onkeyup="checkStrength()">
+        <div id="strength"></div><br>
+
+        <label>Phone Number:</label>
+        <input type="text" id="phone" placeholder="Enter Phone Number"
+            onkeypress="onlyNumbers(event)"><br>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+</body>
+
+</html>
